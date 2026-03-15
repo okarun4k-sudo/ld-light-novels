@@ -45,6 +45,10 @@ const db = getFirestore(app);
 
 // Configura o Provedor do Google para o Login
 const googleProvider = new GoogleAuthProvider();
+// CORREÇÃO DO ERRO NO GMAIL: Força a seleção de conta para evitar bloqueios de popup silenciosos
+googleProvider.setCustomParameters({
+    prompt: 'select_account'
+});
 
 // Exporta tudo para ser usado no app.js
 export { 
